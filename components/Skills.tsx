@@ -21,7 +21,7 @@ const META: Record<
   },
   "AI & Data": {
     glyph: "ai",
-    primary: "OpenAI · Qdrant · RAG",
+    primary: "LangGraph · RAG · Qdrant",
     tagline: "the magic and the bugs",
   },
   "Data & Storage": {
@@ -105,7 +105,7 @@ export default function Skills() {
 function DailyDrivers() {
   const stack = [
     { label: "Web", value: "TypeScript · Next.js" },
-    { label: "AI", value: "Python · OpenAI · Qdrant" },
+    { label: "AI", value: "Python · LangGraph · Qdrant" },
     { label: "Data", value: "PostgreSQL · Supabase" },
     { label: "Ship", value: "Docker · AWS · Vercel" },
   ];
