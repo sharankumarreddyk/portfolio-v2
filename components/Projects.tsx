@@ -17,7 +17,7 @@ export default function Projects() {
               02
             </span>
             <span className="h-px w-12 bg-[color:var(--color-line)]" />
-            <span className="num-tag">side projects</span>
+            <span className="num-tag">projects</span>
           </div>
         </Reveal>
 
@@ -61,7 +61,14 @@ export default function Projects() {
                     }}
                   />
                   <div className="absolute right-3 top-3">
-                    <span className="grid h-8 w-8 place-items-center rounded-full border border-[color:var(--color-line)] bg-black/60 backdrop-blur">
+                    {p.url ? null : (
+                      <span className="rounded-full border border-[color:var(--color-line)] bg-black/60 px-2.5 py-1 text-[10px] uppercase tracking-widest text-[color:var(--color-muted)] backdrop-blur">
+                        private
+                      </span>
+                    )}
+                    <span
+                      hidden={!p.url}
+                      className="grid h-8 w-8 place-items-center rounded-full border border-[color:var(--color-line)] bg-black/60 backdrop-blur">
                       <svg
                         className="h-3 w-3 -translate-x-0.5 translate-y-0.5 transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         viewBox="0 0 16 16"

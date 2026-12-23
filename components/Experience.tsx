@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { experiences, type Experience as ExperienceType } from "@/lib/data";
+import {
+  certifications,
+  experiences,
+  type Experience as ExperienceType,
+} from "@/lib/data";
 import Reveal from "./Reveal";
 
 function yearsMonths(iso: string): string {
@@ -148,6 +152,30 @@ export default function Experience() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal>
+          <div id="certifications" className="mt-14">
+            <div className="num-tag">certifications</div>
+            <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+              {certifications.map((c) => (
+                <li
+                  key={c.name}
+                  className="rounded-xl border border-[color:var(--color-line)] bg-[color:var(--color-card)] p-6"
+                >
+                  <div className="num-tag text-[color:var(--color-accent)]">
+                    {c.issuer}
+                  </div>
+                  <h3 className="display mt-3 text-xl leading-tight sm:text-2xl">
+                    {c.name}
+                  </h3>
+                  <p className="mt-3 text-sm text-[color:var(--color-muted)]">
+                    Applied in: {c.applied}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

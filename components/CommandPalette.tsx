@@ -85,7 +85,7 @@ export default function CommandPalette() {
       group: "project" as const,
       run: () => {
         scrollToId("projects");
-        setTimeout(() => window.open(p.url, "_blank", "noopener"), 200);
+        if (p.url) setTimeout(() => window.open(p.url, "_blank", "noopener"), 200);
       },
     })),
     ...skillGroups.flatMap((g) =>
