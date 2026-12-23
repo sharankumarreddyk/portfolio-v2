@@ -59,6 +59,14 @@ export default function CommandPalette() {
       group: "navigate" as const,
       run: () => scrollToId(l.href.replace("#", "")),
     })),
+    {
+      id: "nav-#certifications",
+      label: "Jump to Certifications",
+      hint: "04",
+      keywords: ["section", "certifications", "certs", "certificate"],
+      group: "navigate" as const,
+      run: () => scrollToId("certifications"),
+    },
     ...caseStudies.map((cs) => ({
       id: `case-${cs.slug}`,
       label: `Case study · ${cs.client}`,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/lib/data";
+import { certifications, profile } from "@/lib/data";
 import type { GitHubLiveData } from "@/lib/github";
 import CommitHeatmap from "./CommitHeatmap";
 import Reveal from "./Reveal";
@@ -143,11 +143,22 @@ export default function Hero({ github }: { github: GitHubLiveData }) {
               }}
             >
               <span className="text-[color:var(--color-fg)]">
-                Software engineer at Indpro.
+                Full-stack and AI engineer at Indpro.
               </span>{" "}
-              TypeScript on the front, Python where AI lives, a portfolio of
-              Swedish products in production.
+              TypeScript on the front, Python where AI lives — agent
+              workflows, RAG search and real-time speech, in production.
             </p>
+            <a
+              href="#certifications"
+              className="num-tag mt-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 transition-colors hover:text-[color:var(--color-fg)]"
+              style={{
+                opacity: mounted ? 1 : 0,
+                transition: "opacity 0.9s cubic-bezier(0.22,1,0.36,1) 0.4s",
+              }}
+            >
+              <span className="text-[color:var(--color-accent)]">✓</span>
+              {certifications.map((c) => c.name).join(" · ")}
+            </a>
           </div>
 
           <div
