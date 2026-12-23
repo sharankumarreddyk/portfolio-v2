@@ -193,12 +193,31 @@ export const experiences: Experience[] = [
   },
 ];
 
+export type Certification = {
+  name: string;
+  issuer: string;
+  applied: string;
+};
+
+export const certifications: Certification[] = [
+  {
+    name: "Claude Certified Architect – Professional",
+    issuer: "Anthropic",
+    applied: "kubeai-ops · AI-Skills · agent workflows and RAG in production",
+  },
+  {
+    name: "Professional Scrum Master I",
+    issuer: "Scrum.org",
+    applied: "SWAT lead · mentoring the 2025 intern cohort",
+  },
+];
+
 export type Project = {
   name: string;
   description: string;
   why?: string;
   tags: string[];
-  url: string;
+  url?: string; // omitted = private repo, card renders without a link
   cover:
     | "kubeai"
     | "restaurantos"
@@ -206,11 +225,28 @@ export type Project = {
     | "collegeerp"
     | "linkbuild"
     | "projects"
-    | "gym";
+    | "gym"
+    | "voice";
   highlight?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    name: "Real-Time Voice Transcription",
+    description:
+      "Streams mic audio over WebSockets to a faster-whisper service — live transcripts in about 500 ms.",
+    why: "I wanted to see how low the latency could go before the model became the bottleneck.",
+    tags: ["Next.js", "FastAPI", "Whisper", "WebSockets"],
+    cover: "voice",
+  },
+  {
+    name: "AI-Skills",
+    description:
+      "Personal lab for AI experiments — TypeScript & Python prototypes exploring agentic workflows and tooling patterns.",
+    why: "A sandbox to fail in. Most of these never shipped — which is the point.",
+    tags: ["Python", "TypeScript", "AI agents"],
+    cover: "aiskills",
+  },
   {
     name: "RestaurantOS",
     description:
@@ -221,15 +257,6 @@ export const projects: Project[] = [
     cover: "restaurantos",
   },
   {
-    name: "AI-Skills",
-    description:
-      "Personal lab for AI experiments — TypeScript & Python prototypes exploring agentic workflows and tooling patterns.",
-    why: "A sandbox to fail in. Most of these never shipped — which is the point.",
-    tags: ["Python", "TypeScript", "AI"],
-    url: "https://github.com/sharankumarreddyk/AI-Skills",
-    cover: "aiskills",
-  },
-  {
     name: "College-ERP",
     description:
       "End-to-end ERP for a college — students, faculty, attendance, results. JavaScript across the stack.",
@@ -237,15 +264,6 @@ export const projects: Project[] = [
     tags: ["JavaScript", "Full-stack"],
     url: "https://github.com/sharankumarreddyk/College-ERP",
     cover: "collegeerp",
-  },
-  {
-    name: "Gym-website",
-    description:
-      "Marketing site for a fitness brand — Svelte + Tailwind & DaisyUI, with route-based sections, dark-mode toggle, and component primitives in a SvelteKit project.",
-    why: "An excuse to try Svelte properly. Spoiler: faster to write than React.",
-    tags: ["Svelte", "SvelteKit", "Tailwind", "DaisyUI"],
-    url: "https://github.com/sharankumarreddyk/Gym-website",
-    cover: "gym",
   },
 ];
 

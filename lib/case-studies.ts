@@ -24,6 +24,41 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "kubeai-ops",
+    client: "Open source",
+    title: "AI incident response for Kubernetes",
+    year: "2026",
+    role: "Sole author · public",
+    oneLiner:
+      "Detects K8s issues, runs multi-LLM root-cause analysis, auto-remediates. ChatOps, PagerDuty, RBAC, real-time dashboard.",
+    aside:
+      "Started as a weekend rabbit hole. Now I run it on my own cluster.",
+    problem:
+      "Kubernetes incident response is a human-bottleneck job: when a CrashLoopBackOff fires at 3am, the on-call engineer is running through the same root-cause checklist they ran last week. The LLM cost of just asking 'why is this pod failing?' is < $0.01.",
+    approach:
+      "Built a detection + analysis loop that hooks into cluster events, runs root-cause against multiple LLM providers (GPT, Anthropic, local Ollama for air-gapped clusters), and either auto-remediates known patterns or routes to ChatOps (Slack / Discord / Teams). RBAC-gated auto-remediation, with PagerDuty + Jira integrations and an ML-based pattern-learning layer.",
+    tradeoff:
+      "LLM cost vs human time saved is non-obvious for low-volume clusters. Ollama path means air-gapped operation but lower analysis quality — explicit tier selection per environment.",
+    result:
+      "Open source, public on GitHub. Python core + Svelte/TypeScript dashboard + Terraform for cluster install. Designed to plug into existing observability stacks rather than replace them.",
+    stack: [
+      "Python",
+      "Svelte",
+      "TypeScript",
+      "Terraform",
+      "Kubernetes",
+      "Multi-LLM",
+    ],
+    stats: [
+      { k: "OSS", v: "public repo" },
+      { k: "Multi-LLM", v: "GPT · Anthropic · Ollama" },
+      { k: "K8s-native", v: "auto-remediation" },
+    ],
+    coverKind: "kubeai",
+    isPublic: true,
+    link: "https://github.com/sharankumarreddyk/kubeai-ops",
+  },
+  {
     slug: "cluster-canary",
     client: "Open source",
     title: "Predicting Kubernetes failures before they page you",
@@ -94,40 +129,5 @@ export const caseStudies: CaseStudy[] = [
     coverKind: "openwrist",
     isPublic: true,
     link: "https://github.com/sharankumarreddyk/openwrist",
-  },
-  {
-    slug: "kubeai-ops",
-    client: "Open source",
-    title: "AI incident response for Kubernetes",
-    year: "2026",
-    role: "Sole author · public",
-    oneLiner:
-      "Detects K8s issues, runs multi-LLM root-cause analysis, auto-remediates. ChatOps, PagerDuty, RBAC, real-time dashboard.",
-    aside:
-      "Started as a weekend rabbit hole. Now I run it on my own cluster.",
-    problem:
-      "Kubernetes incident response is a human-bottleneck job: when a CrashLoopBackOff fires at 3am, the on-call engineer is running through the same root-cause checklist they ran last week. The LLM cost of just asking 'why is this pod failing?' is < $0.01.",
-    approach:
-      "Built a detection + analysis loop that hooks into cluster events, runs root-cause against multiple LLM providers (GPT, Anthropic, local Ollama for air-gapped clusters), and either auto-remediates known patterns or routes to ChatOps (Slack / Discord / Teams). RBAC-gated auto-remediation, with PagerDuty + Jira integrations and an ML-based pattern-learning layer.",
-    tradeoff:
-      "LLM cost vs human time saved is non-obvious for low-volume clusters. Ollama path means air-gapped operation but lower analysis quality — explicit tier selection per environment.",
-    result:
-      "Open source, public on GitHub. Python core + Svelte/TypeScript dashboard + Terraform for cluster install. Designed to plug into existing observability stacks rather than replace them.",
-    stack: [
-      "Python",
-      "Svelte",
-      "TypeScript",
-      "Terraform",
-      "Kubernetes",
-      "Multi-LLM",
-    ],
-    stats: [
-      { k: "OSS", v: "public repo" },
-      { k: "Multi-LLM", v: "GPT · Anthropic · Ollama" },
-      { k: "K8s-native", v: "auto-remediation" },
-    ],
-    coverKind: "kubeai",
-    isPublic: true,
-    link: "https://github.com/sharankumarreddyk/kubeai-ops",
   },
 ];
