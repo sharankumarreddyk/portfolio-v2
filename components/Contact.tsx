@@ -123,23 +123,6 @@ export default function Contact() {
                 </>
               )}
             </button>
-            <a
-              href="/cv.pdf"
-              download="sharan-kumar-reddy-cv.pdf"
-              data-magnetic="true"
-              className="inline-flex items-center gap-2 rounded-full border border-[color:var(--color-line)] px-4 py-2 text-xs tracking-wide text-[color:var(--color-muted)] transition-colors hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-fg)]"
-            >
-              <svg
-                className="h-3 w-3"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.4"
-              >
-                <path d="M8 2 L8 11 M4 8 L8 12 L12 8 M2 14 L14 14" />
-              </svg>
-              DOWNLOAD CV
-            </a>
             <span
               id="email-copy-status"
               role="status"
