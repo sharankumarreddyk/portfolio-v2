@@ -7,7 +7,8 @@ type Kind =
   | "collegeerp"
   | "linkbuild"
   | "projects"
-  | "gym";
+  | "gym"
+  | "voice";
 
 const ACCENT = "#C5FF3D";
 
@@ -273,6 +274,36 @@ export default function ProjectCover({
             style={{ fontFamily: "ui-monospace", fontSize: 10 }}
           >
             svelte · tailwind · daisyui
+          </text>
+        </Frame>
+      );
+
+    case "voice":
+      return (
+        <Frame className={className} bg="#0A0E14">
+          {/* Waveform bars */}
+          {[14, 30, 52, 24, 70, 96, 60, 34, 82, 110, 74, 40, 58, 28, 44, 18].map(
+            (h, i) => (
+              <rect
+                key={i}
+                x={34 + i * 15}
+                y={110 - h / 2}
+                width={7}
+                height={h}
+                rx={3.5}
+                fill={ACCENT}
+                opacity={i < 10 ? 0.9 : 0.25}
+              />
+            ),
+          )}
+          <text
+            x="22"
+            y="216"
+            fill="#fff"
+            opacity="0.5"
+            style={{ fontFamily: "ui-monospace", fontSize: 10 }}
+          >
+            mic → websocket → whisper · ~500 ms
           </text>
         </Frame>
       );
